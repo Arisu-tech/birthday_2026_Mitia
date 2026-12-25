@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Une petite lettre pour toi</title>
+<meta name="claude:search" content="Carte d'anniversaire interactive en français : on touche une enveloppe, elle s'ouvre et un petit mot en sort. Décor doux avec fanions, ballons et confettis.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Lora:ital@0;1&display=swap">
+<style>
+:root{--fond:#fbf3ee;--encre:#4a3540;--rose:#d9939b;--fonce:#b86d78;--papier:#fffdf8;--or:#d8b26a;--sauge:#a9bfa8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;min-height:100dvh;background:radial-gradient(circle at 50% 35%,#fffaf7,var(--fond) 70%);color:var(--encre);font-family:Lora,Georgia,serif;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-x:hidden;padding:90px 16px 40px;text-align:center}
+h1{font:600 clamp(2rem,9vw,3.2rem)/1.2 'Dancing Script',cursive;color:var(--fonce)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.fanions{position:fixed;top:0;left:0;width:100%;height:70px;pointer-events:none}
+.ballon{position:fixed;width:44px;height:54px;border-radius:50%;opacity:.75;animation:flotte 6s ease-in-out infinite;pointer-events:none}
+.ballon::after{content:"";position:absolute;top:100%;left:50%;width:1px;height:60px;background:#b9a6ac}
+@keyframes flotte{50%{transform:translateY(-14px)}}
+.conf{position:fixed;top:-12px;width:7px;height:11px;border-radius:2px;pointer-events:none;animation:tombe linear forwards;z-index:5}
+@keyframes tombe{to{transform:translateY(105vh) rotate(540deg)}}
+</style>
+<svg class="fanions" viewBox="0 0 400 70" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+<path d="M0 6Q200 48 400 6" fill="none" stroke="#b9a6ac" stroke-width="1.5"/>
+<g fill="#d9939b"><path d="M22 10l22 4-14 22zM142 26l22 2-12 22zM262 27l22-3-9 23zM356 15l21-5-6 22z"/></g>
+<g fill="#d8b26a"><path d="M62 18l22 3-13 22zM182 28h22l-11 23zM302 23l22-4-8 23z"/></g>
+<g fill="#a9bfa8"><path d="M102 23l22 3-12 22zM222 29l22-1-10 22z"/></g>
+</svg>
+<div class="ballon" style="left:3%;top:12%;background:var(--rose)" aria-hidden="true"></div>
+<div class="ballon" style="right:4%;top:11%;background:var(--or);animation-delay:-2s" aria-hidden="true"></div>
+<div class="ballon" style="right:12%;bottom:14%;background:var(--sauge);animation-delay:-4s" aria-hidden="true"></div>
+
+<h1>Une lettre pour toi, Mitia</h1>
+
+<style>
+.env{position:relative;width:min(300px,82vw);aspect-ratio:3/2;margin:110px 0 30px;border:0;background:none;cursor:pointer;perspective:800px}
+.env>span{position:absolute;inset:0}
+.dos{background:var(--fonce);border-radius:8px;box-shadow:0 18px 35px #7a4b5530}
+.lettre{inset:8% 7%!important;background:var(--papier);border-radius:6px;z-index:2;display:flex!important;align-items:center;justify-content:center;font:600 1.6rem 'Dancing Script',cursive;color:var(--fonce);transition:transform .8s .5s ease}
+.devant{z-index:3;background:var(--rose);border-radius:0 0 8px 8px;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.rabat{z-index:4;background:#e3a7ad;clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .5s,z-index 0s .25s}
+.sceau{inset:auto!important;left:calc(50% - 24px)!important;top:calc(60% - 30px)!important;width:48px;height:48px;border-radius:50%;background:var(--or);color:#fff;z-index:5;display:flex!important;align-items:center;justify-content:center;font-size:1.4rem;transition:opacity .3s}
+.ouverte .rabat{transform:rotateX(180deg);z-index:1}
+.ouverte .sceau{opacity:0}
+.ouverte .lettre{transform:translateY(-68%)}
+.aide{font-style:italic;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.45}}
+</style>
+<button class="env" id="env" aria-label="Ouvrir l'enveloppe">
+<span class="dos"></span><span class="lettre">Pour Mitia ♡</span><span class="devant"></span><span class="rabat"></span><span class="sceau">♡</span>
+</button>
+<p class="aide" id="aide">Touche l'enveloppe</p>
+
+<style>
+.voile{position:fixed;inset:0;background:#4a354066;display:flex;align-items:center;justify-content:center;padding:20px;z-index:4;opacity:0;visibility:hidden;transition:.5s}
+.voile.vu{opacity:1;visibility:visible}
+.carte{background:var(--papier);width:min(440px,100%);max-height:85dvh;overflow-y:auto;border-radius:12px;padding:34px 26px;border:1px solid var(--or);outline:1px solid var(--or);outline-offset:-8px;transform:translateY(60px) scale(.9);transition:.5s}
+.vu .carte{transform:none}
+.carte h2{font:600 2.2rem/1.2 'Dancing Script',cursive;color:var(--fonce);margin-bottom:18px}
+#texte{white-space:pre-line;line-height:1.75}
+#signature{font:600 1.6rem 'Dancing Script',cursive;margin:20px 0}
+.fermer{border:1px solid var(--rose);background:none;color:var(--fonce);border-radius:30px;padding:8px 22px;font:inherit;cursor:pointer}
+.bonus{border:2px dashed var(--or);border-radius:10px;padding:10px;margin-bottom:20px;background:#fdf6e6}
+</style>
+<div class="voile" id="voile" role="dialog" aria-modal="true" aria-labelledby="titre">
+<div class="carte">
+<h2 id="titre"></h2><p id="texte"></p><p id="signature"></p>
+<p class="bonus">🎁 Petit bonus : <strong>+20 €</strong></p>
+<button class="fermer" id="fermer">Refermer</button>
+</div>
+</div>
+
+<script>
+// ===== VOTRE MOT : modifiez ces trois lignes =====
+const TITRE = "Joyeux anniversaire, Mitia\u00a0!";
+const TEXTE = "Un jour comme les autres ?\nDis-toi plutôt que tu as fait don au monde de ta présence, en ce jour même, il y a quelques années.\n\nMeilleurs vœux, et ce message souriant pour la journée.";
+const SIGNATURE = "With love, Hentse ♡";
+// ================================================
+const $ = id => document.getElementById(id);
+$("titre").textContent = TITRE; $("texte").textContent = TEXTE; $("signature").textContent = SIGNATURE;
+let occupe = false;
+function confettis(){
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  for (let i = 0; i < 45; i++) {
+    const c = document.createElement("i"); c.className = "conf";
+    c.style.cssText = `left:${Math.random()*100}vw;background:${["#d9939b","#d8b26a","#a9bfa8"][i%3]};animation-duration:${2.5+Math.random()*2}s;animation-delay:${Math.random()*.8}s`;
+    c.onanimationend = () => c.remove(); document.body.append(c);
+  }
+}
+$("env").onclick = () => {
+  if (occupe) return; occupe = true;
+  $("env").classList.add("ouverte"); $("aide").style.visibility = "hidden";
+  setTimeout(() => { $("voile").classList.add("vu"); confettis(); $("fermer").focus({preventScroll:true}); }, 1400);
+};
+function fermer(){
+  $("voile").classList.remove("vu"); $("env").classList.remove("ouverte");
+  $("aide").style.visibility = ""; occupe = false;
+}
+$("fermer").onclick = fermer;
+addEventListener("keydown", e => { if (e.key === "Escape") fermer(); });
+</script>
+</body>
+</html>
